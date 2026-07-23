@@ -1,0 +1,46 @@
+// Prisma schema for the nail salon app.
+// Defaults to local SQLite for zero-config setup.
+// To use Supabase/Postgres: change provider below to "postgresql"
+// and set DATABASE_URL in .env to your Supabase connection string.
+// No other code changes are required.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Service {
+  id          Int      @id @default(autoincrement())
+  category    String   // e.g. "Manicure", "Pedicure", "Enhancements", "Add-ons"
+  name        String
+  description String
+  price       Float
+  durationMin Int
+  createdAt   DateTime @default(now())
+}
+
+model GalleryItem {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  imageUrl    String
+  tag         String   // e.g. "Chrome", "French", "Nail Art"
+  createdAt   DateTime @default(now())
+}
+
+model Booking {
+  id          Int      @id @default(autoincrement())
+  name        String
+  email       String
+  phone       String
+  serviceName String
+  date        String   // "YYYY-MM-DD"
+  time        String   // "HH:mm"
+  notes       String?
+  status      String   @default("pending") // pending | confirmed | cancelled
+  createdAt   DateTime @default(now())
+}
